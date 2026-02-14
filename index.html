@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 14 de Febrero</title>
+    <style>
+        /* Importamos fuentes modernas y sin cursivas */
+        @import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Lexend:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFF9C4; /* Amarillo suave lindo */
+            font-family: 'Lexend', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* Títulos: Mayúsculas, Gorditos y con Borde Negro */
+        h1 {
+            font-family: 'Rubik Mono One', sans-serif;
+            color: white;
+            text-shadow: 
+                -3px -3px 0 #000,  
+                 3px -3px 0 #000,
+                -3px  3px 0 #000,
+                 3px  3px 0 #000;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            margin: 10px 20px;
+            line-height: 1.4;
+            z-index: 100;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-color: #FFF9C4;
+        }
+
+        .active {
+            display: flex;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        /* Corazón inicial */
+        .heart-btn {
+            font-size: 100px;
+            color: #FF1744;
+            cursor: pointer;
+            background: none;
+            border: none;
+            animation: pulse 1.2s infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        /* Imágenes ajustadas */
+        .main-img {
+            max-width: 85%;
+            max-height: 40vh;
+            border-radius: 20px;
+            border: 5px solid black;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+            margin: 15px auto;
+            object-fit: contain;
+            background: white;
+        }
+
+        /* Navegación */
+        .nav-btns {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+            z-index: 200;
+        }
+
+        .nav-arrow {
+            font-size: 40px;
+            cursor: pointer;
+            background: white;
+            border: 3px solid black;
+            border-radius: 12px;
+            width: 65px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 0px #000;
+            transition: 0.2s;
+        }
+
+        .nav-arrow:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        /* Lluvia de Donuts */
+        .donut {
+            position: fixed;
+            top: -60px;
+            z-index: 50;
+            width: 40px;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .final-msg {
+            font-size: 1.2rem;
+            color: #E91E63;
+            font-weight: 800;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop>
+        <source src="https://files.catbox.moe/hynzi3.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="screen0" class="screen active">
+        <button class="heart-btn" onclick="iniciar()">❤️</button>
+        <p style="font-weight: 900; font-size: 1.4rem; color: #333;">APRETAR AQUÍ</p>
+    </div>
+
+    <div id="screen1" class="screen">
+        <h1>YO TE NECESITO MÁS DE LO QUE CUALQUIER SER HUMANO EN ESTE PLANETA PUEDE NECESITARTE</h1>
+        <img src="https://i.postimg.cc/tgQh3k35/Picsart-26-02-12-22-58-08-610.jpg" class="main-img">
+        <div class="nav-btns">
+            <div class="nav-arrow" onclick="cambiar(2)">➡️</div>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h1>TE NECESITO PARA QUE ME CUIDES,</h1>
+        <img src="https://i.postimg.cc/Z59cF0Xj/IMG-20251201-WA0910.jpg" class="main-img">
+        <div class="nav-btns">
+            <div class="nav-arrow" onclick="cambiar(1)">🔙</div>
+            <div class="nav-arrow" onclick="cambiar(3)">➡️</div>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h1>PARA QUE ME AGUANTES</h1>
+        <img src="https://i.postimg.cc/ydX22njY/IMG-20260112-012810.jpg" class="main-img">
+        <div class="nav-btns">
+            <div class="nav-arrow" onclick="cambiar(2)">🔙</div>
+            <div class="nav-arrow" onclick="cambiar(4)">➡️</div>
+        </div>
+    </div>
+
+    <div id="screen4" class="screen">
+        <h1>SOBRE TODO PARA QUE ME QUIERAS, PORQUE YO TE QUIERO A TI.</h1>
+        <img src="https://i.postimg.cc/sDbSzmNr/IMG-20251206-WA1195.jpg" class="main-img">
+        <p class="final-msg">Te amor amor feliz 14 de febrero..</p>
+        <div class="nav-btns">
+            <div class="nav-arrow" onclick="cambiar(3)">🔙</div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById("musica");
+
+        function iniciar() {
+            audio.play().catch(e => console.log("Audio play falló"));
+            cambiar(1);
+            setInterval(lluviaDonas, 350);
+        }
+
+        function cambiar(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + n).classList.add('active');
+        }
+
+        function lluviaDonas() {
+            const d = document.createElement('img');
+            d.src = 'https://i.postimg.cc/1Xhbj2wN/stock-vector-half-eaten-cartoon-donut-with-pink-glaze-vector-illustration-1490366138-removebg-previe.png';
+            d.classList.add('donut');
+            d.style.left = Math.random() * 100 + "vw";
+            d.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(d);
+            setTimeout(() => d.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
